@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>QuietDeskCalendar</string>
+<key>CFBundleIdentifier</key><string>com.quietdesk.calendar</string>
+<key>CFBundleName</key><string>Quiet Desk Calendar</string>
+<key>CFBundleDisplayName</key><string>Quiet Desk Calendar</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>QuietDesk.icns</string>
+<key>CFBundleShortVersionString</key><string>1.0.2</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSUIElement</key><true/>
+<key>NSCalendarsUsageDescription</key><string>Quiet Desk 需要读取你的日历，以在 Chrome 工作台显示当天安排。不会修改或上传日程。</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Quiet Desk 需要读取你的日历，以在 Chrome 工作台显示当天安排。不会修改或上传日程。</string>
+</dict></plist>

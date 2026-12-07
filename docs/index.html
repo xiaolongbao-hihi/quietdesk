@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiet Desk · 你的日常工作台</title><link rel="icon" type="image/png" sizes="32x32" href="icons/quiet-desk-32.png"><link rel="stylesheet" href="style.css"></head>
+<body><aside style="padding:10px;text-align:center;background:#e5eadd;color:#314535;font:14px system-ui">网页演示 · 示例书签与本机浏览器草稿 · Mac 日历需安装原生扩展。 <a href="https://github.com/xiaolongbao-hihi/quietdesk">查看源码与下载</a></aside>
+<div class="shell">
+  <header><a class="brand" href="newtab.html" aria-label="Quiet Desk 首页"><img class="brandmark" src="icons/quiet-desk-128.png" width="43" height="43" alt=""><span>QUIET DESK<small>A SPACE FOR YOUR EVERYDAY</small></span></a><nav><span id="previewTag" hidden>界面预览</span><button id="manageButton">管理书签 <span>↗</span></button><button id="settingsButton" aria-label="外观设置">☷</button></nav></header>
+  <main>
+    <section class="intro" aria-label="每日语录">
+      <div class="quote-copy">
+        <p class="eyebrow" id="dateLabel"></p>
+        <h1 id="greeting" lang="en">Hope is a good thing, maybe the best of things, and no good thing ever dies.</h1>
+        <p class="quote-credit"><span id="quoteSource">《肖申克的救赎》</span><cite id="quoteSourceEn" lang="en">The Shawshank Redemption</cite></p>
+      </div>
+      <span class="intro-stamp" aria-hidden="true"><span>MAKE ROOM<br>FOR WHAT</span><i>matters most.</i></span>
+    </section>
+    <form id="searchForm" class="searchbar"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" autocomplete="off" placeholder="搜索书签名称或网址…" aria-label="搜索书签或网页"><div class="search-mode" role="group" aria-label="搜索方式"><button type="button" id="bookmarkMode" class="active">书签</button><button type="button" id="webMode">网页</button></div><button class="enter-key" type="submit" aria-label="搜索">↵</button></form>
+    <div id="searchResults" class="search-results" hidden></div>
+    <div class="workspace"><section class="bookmarks-area"><div class="section-heading"><h2>我的常用 <span id="pinCount"></span></h2><span class="hint">每类 4 个 · 拖入书签</span></div><div id="quadrants" class="quadrants"></div>
+      <details id="inbox"><summary><span class="inbox-icon">▱</span><span>稍后整理 <b id="inboxCount">0</b></span><span class="inbox-caption">先收下，等有空再归类</span><span class="chevron">＋</span></summary><div id="inboxList"></div><button id="addInbox" class="text-button">＋ 临时收藏</button></details>
+      <section class="scratch" aria-labelledby="scratchHeading">
+        <div class="section-heading"><h2 id="scratchHeading">草稿簿</h2><span id="scratchStatus" role="status" aria-live="polite">正在读取…</span></div>
+        <textarea id="scratchText" aria-label="草稿簿 草稿" placeholder="随手写点什么…" maxlength="200000" disabled></textarea>
+        <div id="scratchConflict" hidden><p>另一页已保存了不同内容。当前草稿仍在这里。</p><button id="scratchKeep" class="text-button">保存当前草稿</button><button id="scratchLoad" class="text-button">载入已保存内容</button></div>
+        <button id="scratchRetry" class="text-button" hidden>重试保存</button>
+      </section>
+    </section><aside class="agenda"><div class="section-heading"><h2>今日安排</h2><button id="refreshCalendar" class="icon-button" aria-label="刷新日历">↻</button></div><div class="agenda-date"><span id="dayNumber"></span><div id="dayCaption"></div><span class="calendar-dot"></span></div><div id="calendarBody"></div><div id="calendarFoot" class="calendar-foot">来自 Mac 日历 · 仅在本机读取</div></aside></div>
+    <footer><span><i></i> LESS NOISE. MORE FOCUS.</span><span id="footerNote">属于你的一小块安静。</span></footer>
+  </main>
+</div>
+<dialog id="manager"><div class="dialog-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>分类工作台</h2></div><button class="close" aria-label="关闭">×</button></div><p class="muted">分类只影响工作台；移出不会删除 Chrome 中的原始书签。</p><div class="toolbar"><input id="managerSearch" placeholder="搜索工作台…" aria-label="搜索工作台"><button id="addBookmark" class="primary">＋ 添加书签</button></div><div id="managerTabs" class="tabs"></div><div id="managerList" class="manager-list"></div></dialog>
+<dialog id="editor"><form id="editForm"><div class="dialog-heading"><h2>收下一枚书签</h2><button type="button" class="close" aria-label="关闭">×</button></div><label>名称<input name="title" maxlength="200" required placeholder="例如：课程平台"></label><label>网址<input name="url" required placeholder="https://"></label><label>收在哪里<select name="category"><option value="inbox">稍后整理</option><option>CUHKSZ</option><option>AI</option><option>生活</option><option>其他</option></select></label><p class="muted">新网址也会保存到 Chrome 的 Quiet Desk 书签文件夹。</p><button type="submit" class="primary wide">保存书签</button></form></dialog>
+<dialog id="settings"><div class="dialog-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>让这里，像你。</h2></div><button class="close" aria-label="关闭">×</button></div><label>外观<select id="theme"><option value="light">浅色 · 温暖纸白</option><option value="dark">深色 · 安静夜晚</option><option value="system">跟随系统</option></select></label><label>强调色<input type="color" id="accent"></label><label>卡片疏密<select id="density"><option value="comfortable">舒展</option><option value="compact">紧凑</option></select></label><label>网页搜索引擎<select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="baidu">百度</option></select></label><label>背景图片<input type="file" id="background" accept="image/png,image/jpeg,image/webp"></label><button id="clearBackground" class="text-button">移除背景图片</button><hr><h3>Mac 日历</h3><p class="muted">显示系统日历中的当天安排，包括已同步到 Mac 的 iCloud、Google 或 Exchange 日历。首次连接需要 macOS 授权。</p><button id="connectCalendar" class="primary">连接 Mac 日历</button><button id="disconnectCalendar" class="text-button">断开显示</button><div id="calendarChoices"></div><hr><p class="muted">书签顺序、草稿簿 草稿和设置保存在当前 Chrome 配置文件。网站图标由 Chrome 提供。</p><button id="exportData" class="text-button">导出工作台备份</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script><script src="quotes.js"></script><script src="app.js"></script><script src="scratch.js"></script>
+</body></html>

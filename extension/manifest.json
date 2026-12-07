@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Quiet Desk · 极简工作台",
+  "version": "1.1.3",
+  "description": "四象限书签、稍后整理与 Mac 日历，让新标签页回归安静。",
+  "minimum_chrome_version": "114",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuu//JljiROQcRyJSamDz73nFRgmw2n3EI1GbwyonBELY+EtshZQ/lkrU+S3lsVyQ/EbhuZ+uVQEcdWBj56LwiM8H6/m++Y8JeXIG53SESdsIe15CZezokgnvKyTdzqUgLKx7Me8VQCheiaHCzN3BLJBTxRgr2ecQrbIYX9LFmpEBOszwzRHN4iPviYnzS+Gj0H6YROdqtJEVWr5kTMrkYP7bIzk6LYHPZLWuiRAe1f9V++H5StGHweF12zsa2qBkRoAsAfV7Ixe7Aaib0AmLvOGe+tMkIJZTs72HmCpCNra8b0QnmmOaYsEra2GRNbuLwGiv0Ip4z0WAmaUJbXIhaQIDAQAB",
+  "permissions": [
+    "storage",
+    "bookmarks",
+    "favicon",
+    "nativeMessaging",
+    "activeTab"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "收藏当前页面到稍后整理",
+    "default_icon": {
+      "16": "icons/quiet-desk-16.png",
+      "24": "icons/quiet-desk-24.png",
+      "32": "icons/quiet-desk-32.png",
+      "48": "icons/quiet-desk-48.png",
+      "64": "icons/quiet-desk-64.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none';"
+  },
+  "icons": {
+    "16": "icons/quiet-desk-16.png",
+    "32": "icons/quiet-desk-32.png",
+    "48": "icons/quiet-desk-48.png",
+    "128": "icons/quiet-desk-128.png"
+  }
+}
